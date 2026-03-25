@@ -1,0 +1,40 @@
+# configs/default.yaml
+# Default WCCE-Net training configuration
+
+model:
+  base_ch: 64            # base channel count (64, 32 for lightweight)
+  bottleneck_depth: 4    # number of Restormer blocks in bottleneck
+  num_heads: 8           # attention heads in bottleneck
+  n_bins: 256            # histogram bins for HGCP
+
+training:
+  dataset: wc1k          # wc1k | lol | mit_fivek
+  epochs: 150
+  batch_size: 8
+  patch_size: 256
+  lr: 0.0002
+  lr_min: 0.000001       # CosineAnnealingLR eta_min
+  grad_clip: 1.0
+
+ddpr_loss:
+  lam_s_max: 0.15        # max SSIM loss weight
+  lam_f_max: 0.12        # max FFT  loss weight
+  e1: 20                 # SSIM schedule centre epoch
+  e2: 60                 # FFT  schedule centre epoch
+  tau: 10.0              # schedule sharpness
+
+paths:
+  data_root:    data/
+  log_dir:      logs/
+  ckpt_dir:     checkpoints/
+  results_dir:  results/
+
+eval:
+  val_every: 5           # validate every N epochs
+  save_every: 10         # save checkpoint every N epochs
+  metrics:
+    - psnr
+    - ssim
+    - lpips
+    - niqe
+    - brisque

@@ -1,0 +1,23 @@
+# WCCE-Net requirements
+# Install: pip install -r requirements.txt
+
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Image processing
+Pillow>=9.0.0
+numpy>=1.23.0
+scipy>=1.9.0
+
+# Training utilities
+tqdm>=4.64.0
+pyyaml>=6.0
+tensorboard>=2.11.0
+
+# Metrics
+lpips>=0.1.4           # perceptual similarity (LPIPS)
+piq>=0.7.0             # NIQE and BRISQUE
+
+# Optional: faster deformable conv
+# torchvision already includes deform_conv2d from v0.15
