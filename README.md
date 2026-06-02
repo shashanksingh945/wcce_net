@@ -1,4 +1,4 @@
-# WCCE-Net: Weak Contrast CNN Enhancement Network
+# Adaptive CNN Architecture for Weak Contrast Image Enhancement
 
 Novel contributions: **HGCP module · FGDK block · DDPR loss · WC-1K dataset**
 
@@ -119,7 +119,7 @@ python scripts/evaluate.py \
 ## Project Structure
 
 ```
-wcce_net/
+Adaptive-CNN/
 ├── models/
 │   ├── wcce_net.py          ← Full model (WCCENet)
 │   ├── hgcp.py              ← HGCP module        [NOVEL]
